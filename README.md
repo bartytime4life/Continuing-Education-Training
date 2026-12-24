@@ -41,11 +41,20 @@ This is a training register for a small business. It keeps courses, deadlines, r
 | Job | Where |
 | --- | --- |
 | Give every technician the same courses, new hires included | **Courses → Add requirement** |
+| Start from a ready-made program and lesson | **Library → Add to Courses** |
 | Sign off a whole class at once | **Courses → Record class** |
 | Bring in your staff list from a spreadsheet | **People → Import CSV** |
 | Fix a wrong entry without losing the history | **History → Void** |
 | Move a deadline or excuse someone | **Assignments → Change** |
 | Stop deadlines for someone who left and keep their transcript | **People → Transcript → Archive** |
+
+## Start from the library
+
+![Library of training programs filtered by business type, with the basis, hours and renewal for each](docs/library.png)
+
+**Library** holds 105 starter programs for 27 types of business, from restaurants and construction to pharmacies and pet care. Filter by business type, open a program and read or print its lesson: three sections of teaching notes, a practical check, and three questions with answers. **Add to Courses** copies the title, hours and renewal into your own courses, where you can change them. Open the course later to find its lesson again.
+
+Each program says whether it rests on a federal rule, a state or local rule, or good practice, and most link a source. The rules were checked in December 2026 for the United States. The lessons are a starting point: add your own procedures, contacts and state requirements, and have someone qualified review them. A lesson does not replace a certificate that must come from an approved provider, such as EPA 608, lead renovator or CPR.
 
 [Phone layout](docs/phone.png) · [Business Suite connections](docs/suite.md)
 
@@ -83,6 +92,18 @@ The first visit creates the first manager. The [installation guide](docs/install
 ![Browsers connect to one server, which keeps one database. Workflow and Central Storage Backup are optional.](docs/images/how-it-works.png)
 
 Training works alone. Connected to Workflow in the [Business Suite](docs/suite.md), each open course becomes a task that closes by itself after a pass. Names, hours and evidence stay in Training.
+
+## Operational notes
+
+- **Storage** — SQLite in `~/Business Suite Data/Training/training.sqlite`. Set `TRAINING_HOME` to a private absolute directory to use a different location. Set `TRAINING_PORT` to change the port.
+- **Manual fallback** — Stop the server, copy the entire data directory to protected storage and restart. Test recovery against a separate copy using TRAINING_HOME. Check a known transcript and renewal date before relying on the copy. CSV exports cannot restore the database.
+- **Record limits** — Enter assessments chronologically for each assignment. Nothing is ever deleted. Keep source documents separately and enter only their reference IDs.
+- **Corrections** — Voiding needs a reason. The entry stays in history, its hours are removed, and the deadline goes back to the one set by the previous pass, or to the first deadline. For a pass recorded before version 0.3 with no earlier pass, it goes back to the date of the voided assessment. Check the date afterwards. The transcript lists each correction with its date and author. Editing a course changes later assessments only.
+- **Requirements** — A role matches by its exact wording, ignoring capitals. **Everyone** covers all learners. Adding a requirement assigns the course at once to each person who does not have it. If two rules name the same course, the shorter time applies. Removing a rule, or changing someone's role, leaves existing assignments in place. An ended assignment counts as an exemption and is not assigned again.
+- **Import** — Up to 500 people per CSV with Name and Role headings. Company and Goal are optional. A repeat of the same name, role and company is skipped. If one row is wrong, nothing is imported.
+- **Dates** — The server uses its local calendar. Refresh after midnight or after changes in another tab. Overdue means before today. Due soon includes today through day 30. Assigned means an initial deadline is farther away. Current means a pass with no renewal or a renewal beyond day 30.
+- **Library** — The programs live in public/programs.js and are read-only in the app. A course keeps its link to a lesson for as long as the titles match. Updating the app can revise a lesson but never your courses.
+- **Credits** — Passing adds the recorded hours to the assessment calendar year. A renewal is calculated in calendar days from that pass. Zero days means one-time training. A retry leaves the prior deadline and any previous pass in place. The matrix follows these dates and nothing else. The app does not determine legal eligibility, revoke qualifications or grant accreditation.
 
 ## All the guides
 
