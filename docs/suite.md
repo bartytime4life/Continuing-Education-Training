@@ -57,11 +57,11 @@ Two apps can read passes from here. Neither one writes to Training.
 | App | What it does with them | Settings in that app |
 | --- | --- | --- |
 | Maintenance | Warns when the technician on a job isn't qualified for the machine | `CMMS_TRAINING_URL`, `CMMS_TRAINING_LOGIN`, `CMMS_TRAINING_PASSWORD` |
-| Compliance & Safety | Counts a pass here as training there, so it is recorded once | `SAFETY_TRAINING_URL`, `SAFETY_TRAINING_LOGIN`, `SAFETY_TRAINING_PASSWORD` |
+| Compliance & Safety, once its version has this | Shows the courses and passes from here on its Training page, so they are recorded once | `SAFETY_TRAINING_URL`, `SAFETY_TRAINING_LOGIN`, `SAFETY_TRAINING_PASSWORD` |
 
 1. **Account > Add account**, with the role **viewer**. Use it for these apps only.
 2. Set the address, `http://127.0.0.1:4400` on the same computer, the username and the password in the other app. Restart it.
-3. Use the same names in both apps. People match by full name, and courses in Compliance & Safety by title. A name that two people share isn't matched there.
+3. For Maintenance, use the same full names in both apps, because that is how it finds a technician.
 
 ## Central Storage Backup
 
@@ -74,7 +74,7 @@ Restore into a separate private directory. Stop Training, set CENTRAL_BACKUP_ON_
 | Project | How to work together |
 | --- | --- |
 | [Maintenance](https://github.com/bartytime4life/Maintenance) | [Connect it](#who-is-qualified-in-the-other-apps) and it warns when a technician isn't qualified. Keep equipment and work orders in Maintenance. Reference the relevant assessment document in Training. |
-| [Compliance & Safety](https://github.com/bartytime4life/compliance-safety) | [Connect it](#who-is-qualified-in-the-other-apps) and passes recorded here count there. Keep incident reporting and inspections in Safety. Share a filtered history export only with authorized reviewers. |
+| [Compliance & Safety](https://github.com/bartytime4life/compliance-safety) | [Connect it](#who-is-qualified-in-the-other-apps) and its Training page shows the passes recorded here. Keep incident reporting and inspections in Safety. Share a filtered history export only with authorized reviewers. |
 | [Shipping & Receiving](https://github.com/bartytime4life/bartytime4life-Shipping---Receiving) and [Production Demand Desk](https://github.com/bartytime4life/production-demand-desk) | Review dock orientation, lift truck evaluations and shift training before scheduling work. |
 | [Purchasing Manager](https://github.com/bartytime4life/purchasing-manager) and [Accounting](https://github.com/bartytime4life/Accounting) | Track buyer and controller education here. Keep supplier approvals, expenses and financial evidence in their original systems. |
 | [Sales](https://github.com/bartytime4life/Sales) and [Operations](https://github.com/bartytime4life/Operations) | Assign handover training to staff without copying client or order data into the register. |
